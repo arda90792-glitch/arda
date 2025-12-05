@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mektup Etkileşimli Animasyon</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+      transform: scale(0);
+      animation: popIn 0.8s forwards;
+    }
+    button {
+      padding: 12px 25px;
+      margin: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .accept { background: #4caf50; color: white; }
+    .decline { background: #e53935; color: white; }
+    .error {
+      color: #e53935;
+      margin-top: 20px;
+      font-weight: bold;
+      display: none;
+      animation: shake 0.5s;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-10px); }
+      100% { transform: translateX(0); }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: gold;
+      top: 0;
+      animation: fall 2s linear infinite;
+    }
+    @keyframes fall {
+      0% { top: -10px; transform: rotate(0deg); }
+      100% { top: 100vh; transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="step1">
+    <h2>📩 Bir mektubunuz var</h2>
+    <button onclick="openLetter()">Mektubu Aç</button>
+  </div>
+
+  <div class="card" id="step2" style="display:none;">
+    <h3>Mektubun İçeriği</h3>
+    <p>
+      Nasılsınız Damla Hanım, umarım iyisinizdir.<br>
+      Eğer müsaitseniz, işiniz yoksa ve tabii ki isterseniz<br>
+      sizi oyun oynamaya davet ediyorum.<br>
+      Davete icabet etmenizi rica ederim.
+    </p>
+    <button class="accept" onclick="accept()">Kabul Ediyorum</button>
+    <button class="decline" onclick="decline()">Kabul Etmiyorum</button>
+    <div class="error" id="errorBox">❌ ERROR: İşlem başarısız!</div>
+  </div>
+
+  <div class="card" id="step3" style="display:none;">
+    <h2>🎮 Lobide sizi bekliyorum</h2>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById("step1").style.display = "none";
+      document.getElementById("step2").style.display = "block";
+    }
+
+    function decline() {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.style.display = "block";
+      errorBox.style.animation = 'shake 0.5s';
+    }
+
+    function accept() {
+      document.getElementById("step2").style.display = "none";
+      const step3 = document.getElementById("step3");
+      step3.style.display = "block";
+      createConfetti();
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+        document.body.appendChild(confetti);
+      }
+    }
+  </script>
+</body>
+</html>
